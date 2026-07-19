@@ -9,7 +9,7 @@ tags:
 velog: true
 ---
 
-# Telegraf 연동 방안
+## Telegraf 연동 방안
 
 🟩 1. Linux에서 Telegraf 설치 (Ubuntu/Debian 기준)
 
