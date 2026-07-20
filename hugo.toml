@@ -50,6 +50,8 @@ minMatchCharLength = 1
 keys = ["title", "permalink", "summary", "content"]
 
 # 내비게이션 메뉴
+
+## TOP 메뉴
 [[menu.main]]
 identifier = "posts"
 name       = "포스트"
@@ -73,3 +75,16 @@ identifier = "search"
 name       = "검색"
 url        = "/search/"
 weight     = 40
+
+## 레프트 메뉴(사이드바)용 별도 그룹
+[[menu.sidebar]]
+identifier = "docs-intro"
+name       = "소개"
+url        = "/docs/intro/"
+weight     = 10
+
+[[menu.sidebar]]
+identifier = "docs-setup"
+name       = "설치"
+url        = "/docs/setup/"
+weight     = 20
