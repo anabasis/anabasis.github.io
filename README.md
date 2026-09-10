@@ -29,3 +29,9 @@ hugo server -D --disableFastRender
 ├─ scripts/ # 배포 및 배포 자동화 지원 스크립트
 ├─ themes/ # Hugo 테마 파일 (PaperMod) 및 원본 폴더
 ```
+
+## VLOG
+
+- VELOG_ACCESS_TOKEN : Cookie(access_token)
+- VELOG_REFRESH_TOKEN : Cookie(refresh_token)
+- VELOG_USERNAME : Cookie(사용자계정) 예 : anabasis
