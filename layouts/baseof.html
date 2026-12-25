@@ -22,9 +22,18 @@
 <body id="top">
 {{- end }}
     {{ partialCached "header.html" . .Page -}}
+    {{- if site.Menus.sidebar }}
+    <div class="site-layout">
+        {{- partial "sidebar.html" . }}
+        <main class="main">
+            {{- block "main" . }}{{ end }}
+        </main>
+    </div>
+    {{- else }}
     <main class="main">
         {{- block "main" . }}{{ end }}
     </main>
+    {{- end }}
     {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
 </body>
 

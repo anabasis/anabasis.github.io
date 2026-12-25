@@ -78,13 +78,19 @@ weight     = 40
 
 ## 레프트 메뉴(사이드바)용 별도 그룹
 [[menu.sidebar]]
-identifier = "docs-intro"
-name       = "소개"
-url        = "/docs/intro/"
+identifier = "menu-1"
+name       = "메뉴 1"
+url        = "/menu-1/"
 weight     = 10
 
 [[menu.sidebar]]
-identifier = "docs-setup"
-name       = "설치"
-url        = "/docs/setup/"
+identifier = "menu-2"
+name       = "메뉴 2"
+url        = "/menu-2/"
 weight     = 20
+
+[[menu.sidebar]]
+identifier = "menu-3"
+name       = "메뉴 3"
+url        = "/menu-3/"
+weight     = 30
