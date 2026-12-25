@@ -76,21 +76,185 @@ name       = "검색"
 url        = "/search/"
 weight     = 40
 
-## 레프트 메뉴(사이드바)용 별도 그룹
+## 레프트 메뉴(사이드바)용 별도 그룹 (docs/MENU.md 기준 3단계)
 [[menu.sidebar]]
-identifier = "menu-1"
-name       = "메뉴 1"
-url        = "/menu-1/"
+identifier = "ai-basic"
+name       = "01.AI기본"
+url        = "/ai-basic/"
 weight     = 10
 
 [[menu.sidebar]]
-identifier = "menu-2"
-name       = "메뉴 2"
-url        = "/menu-2/"
+identifier = "ai-basic-rag"
+parent     = "ai-basic"
+name       = "01.RAG"
+url        = "/ai-basic/rag/"
+weight     = 10
+
+[[menu.sidebar]]
+identifier = "ai-basic-multi-agent"
+parent     = "ai-basic"
+name       = "02.멀티에이전트"
+url        = "/ai-basic/multi-agent/"
 weight     = 20
 
 [[menu.sidebar]]
-identifier = "menu-3"
-name       = "메뉴 3"
-url        = "/menu-3/"
+identifier = "ai-basic-memory"
+parent     = "ai-basic"
+name       = "03.메모리관리"
+url        = "/ai-basic/memory/"
 weight     = 30
+
+[[menu.sidebar]]
+identifier = "ai-basic-framework"
+parent     = "ai-basic"
+name       = "04.AI프레임워크"
+url        = "/ai-basic/ai-framework/"
+weight     = 40
+
+[[menu.sidebar]]
+identifier = "ai-basic-model"
+parent     = "ai-basic"
+name       = "05.AI모델"
+url        = "/ai-basic/ai-model/"
+weight     = 50
+
+[[menu.sidebar]]
+identifier = "ai-basic-local-model"
+parent     = "ai-basic"
+name       = "10.AI로컬모델"
+url        = "/ai-basic/local-model/"
+weight     = 100
+
+[[menu.sidebar]]
+identifier = "ai-basic-ontology"
+parent     = "ai-basic"
+name       = "11.온톨리지"
+url        = "/ai-basic/ontology/"
+weight     = 110
+
+[[menu.sidebar]]
+identifier = "vibe-coding"
+name       = "02.바이브코딩"
+url        = "/vibe-coding/"
+weight     = 20
+
+[[menu.sidebar]]
+identifier = "vibe-coding-tools"
+parent     = "vibe-coding"
+name       = "01.TOOLS"
+url        = "/vibe-coding/tools/"
+weight     = 10
+
+[[menu.sidebar]]
+identifier = "vibe-coding-tools-claude-code"
+parent     = "vibe-coding-tools"
+name       = "01.CALUDE_CODE"
+url        = "/vibe-coding/tools/claude-code/"
+weight     = 10
+
+[[menu.sidebar]]
+identifier = "vibe-coding-tools-codex"
+parent     = "vibe-coding-tools"
+name       = "02.CODEX"
+url        = "/vibe-coding/tools/codex/"
+weight     = 20
+
+[[menu.sidebar]]
+identifier = "vibe-coding-tools-antigravity"
+parent     = "vibe-coding-tools"
+name       = "03.ANTIGRAVITY"
+url        = "/vibe-coding/tools/antigravity/"
+weight     = 30
+
+[[menu.sidebar]]
+identifier = "vibe-coding-prompt"
+parent     = "vibe-coding"
+name       = "02.PROMPT"
+url        = "/vibe-coding/prompt/"
+weight     = 20
+
+[[menu.sidebar]]
+identifier = "vibe-coding-mcp"
+parent     = "vibe-coding"
+name       = "03.MCP"
+url        = "/vibe-coding/mcp/"
+weight     = 30
+
+[[menu.sidebar]]
+identifier = "vibe-coding-design"
+parent     = "vibe-coding"
+name       = "04.DESIGN"
+url        = "/vibe-coding/design/"
+weight     = 40
+
+[[menu.sidebar]]
+identifier = "vibe-coding-skill"
+parent     = "vibe-coding"
+name       = "05.SKILL"
+url        = "/vibe-coding/skill/"
+weight     = 50
+
+[[menu.sidebar]]
+identifier = "vibe-coding-framework"
+parent     = "vibe-coding"
+name       = "06.FRAMEWORK"
+url        = "/vibe-coding/framework/"
+weight     = 60
+
+[[menu.sidebar]]
+identifier = "vibe-coding-ade"
+parent     = "vibe-coding"
+name       = "07.ADE"
+url        = "/vibe-coding/ade/"
+weight     = 70
+
+[[menu.sidebar]]
+identifier = "vibe-coding-ade-orca"
+parent     = "vibe-coding-ade"
+name       = "01.ORCA"
+url        = "/vibe-coding/ade/orca/"
+weight     = 10
+
+[[menu.sidebar]]
+identifier = "vibe-coding-ade-paseo"
+parent     = "vibe-coding-ade"
+name       = "02.PASEO"
+url        = "/vibe-coding/ade/paseo/"
+weight     = 20
+
+[[menu.sidebar]]
+identifier = "vibe-coding-ade-t3code"
+parent     = "vibe-coding-ade"
+name       = "03.T3CODE"
+url        = "/vibe-coding/ade/t3code/"
+weight     = 30
+
+[[menu.sidebar]]
+identifier = "ai-solution"
+name       = "03.AI솔루션"
+url        = "/ai-solution/"
+weight     = 30
+
+[[menu.sidebar]]
+identifier = "ai-hardware"
+name       = "04.AI하드웨어"
+url        = "/ai-hardware/"
+weight     = 40
+
+[[menu.sidebar]]
+identifier = "machine-learning"
+name       = "05.머신러닝"
+url        = "/machine-learning/"
+weight     = 50
+
+[[menu.sidebar]]
+identifier = "ai-security"
+name       = "06.AI보안"
+url        = "/ai-security/"
+weight     = 60
+
+[[menu.sidebar]]
+identifier = "ai-project"
+name       = "07.AI프로젝트"
+url        = "/ai-project/"
+weight     = 70
