@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## 기본 규칙
 
 - 항상 한국어로 답변
-- 개발 서버를 직접 실행하지 않음 — 서버 실행은 사용자가 직접 수행
+- 화면 검증이 필요하면 개발 서버를 실행하고 브라우저에서 확인한 뒤 종료
 - `public/` 디렉터리는 빌드 산출물이므로 직접 수정하지 않음
 - `themes/` 내부를 직접 수정하지 않음 — 최상위 오버라이드 디렉터리 사용
 - `CLAUDE.md`는 `AGENTS.md`의 심볼릭 링크 — 내용 수정은 `AGENTS.md`에서 하고 링크를 일반 파일로 바꾸지 않음
@@ -16,7 +16,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 # 프로덕션 빌드 (변경 검증용 — 테스트·린트는 없음)
 hugo --gc --minify
 
-# 개발 서버 (사용자가 직접 실행)
+# 개발 서버 (화면 검증용)
 hugo server -D --disableFastRender
 
 # 새 포스트 생성 (archetypes/default.md 기반)
