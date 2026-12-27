@@ -3,7 +3,7 @@ title: "02.CODEX"
 date: 2026-12-25T23:36:05+09:00
 draft: false
 tags: []
-velog: false
+velog: true
 aliases:
   - /vibe-coding/tools/codex/
 description: "Codex CLI 및 에이전트 기반 개발 워크플로우를 정리합니다."

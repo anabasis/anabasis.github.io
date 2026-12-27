@@ -98,7 +98,10 @@ async function publishPost(filePath, index, accessToken) {
     return;
   }
 
-  const slug = path.basename(filePath, '.md');
+  const base = path.basename(filePath, '.md');
+  const slug = base === '_index'
+    ? `section-${path.relative(path.resolve('content/posts'), path.dirname(filePath)).split(path.sep).join('-') || 'posts'}`
+    : base;
   const tags = Array.isArray(fm.tags) ? fm.tags : [];
   const existingId = index[slug];
   const cookie = `access_token=${accessToken}`;
@@ -151,6 +154,7 @@ async function publishPost(filePath, index, accessToken) {
     );
     const post = result.writePost;
     index[slug] = post.id;
+    saveIndex(index);
     const url = VELOG_USERNAME ? `https://velog.io/@${VELOG_USERNAME}/${post.url_slug}` : post.url_slug;
     console.log(`완료 (신규): ${fm.title} → ${url}`);
   }

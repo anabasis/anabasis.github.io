@@ -3,7 +3,7 @@ title: "03.ANTIGRAVITY"
 date: 2026-12-25T23:36:05+09:00
 draft: false
 tags: []
-velog: false
+velog: true
 aliases:
   - /vibe-coding/tools/antigravity/
 description: "Google Antigravity 설정, 커스터마이징, 에이전트 활용법을 정리합니다."

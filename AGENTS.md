@@ -38,7 +38,7 @@ pnpm publish:velog
 | 파일 | 트리거 | 역할 |
 |------|--------|------|
 | `.github/workflows/hugo.yaml` | `main` push (전체) | Hugo 빌드 → GitHub Pages 배포 |
-| `.github/workflows/publish.yaml` | `main` push (`content/posts/**`, 섹션 `_index.md` 제외) | Velog 자동 게시 |
+| `.github/workflows/publish.yaml` | `main` push (`content/posts/**`) | Velog 자동 게시 |
 
 `publish.yaml`은 완료 후 `data/velog-index.json`을 `[skip ci]` 커밋으로 push하여 무한 루프를 방지.
 
@@ -86,13 +86,13 @@ content/posts/**/*.md 중 변경분 (changed_posts.txt, velog: true이고 draft�
       → data/velog-index.json 조회
           없음 → writePost mutation (신규, id 저장)
           있음 → editPost mutation  (수정)
-      → data/velog-index.json에 slug → postId(UUID) 저장
+      → data/velog-index.json에 slug → postId(UUID) 저장 (신규 글마다 즉시 저장)
 ```
 
 주의점:
 
-- slug는 하위 디렉터리를 무시한 파일명이다. `posts/a/test.md`와 `posts/b/test.md`는 같은 Velog 글을 덮어쓰고, 게시 후 파일명을 바꾸면 새 글로 게시됨
-- `data/velog-index.json`은 모든 글 처리 후 한 번만 저장됨. 중간에 실패하면 이미 게시된 신규 글의 id가 유실되므로, 재실행 전에 직접 추가해야 중복 게시를 막을 수 있음
+- 일반 포스트 slug는 파일명이고, 섹션 `_index.md`는 `section-`과 상위 디렉터리 경로를 결합한 slug를 사용한다. 일반 포스트에서 동일한 파일명을 여러 디렉터리에 두면 여전히 충돌함
+- 신규 글의 id는 글마다 `data/velog-index.json`에 저장하며, 워크플로는 중간 실패 시에도 해당 파일을 커밋함
 - 본문은 마크다운 원문 그대로 전송되어 Hugo 숏코드가 렌더링되지 않음
 - 파일을 삭제해도 Velog 글은 삭제되지 않음
 
