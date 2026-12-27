@@ -2,7 +2,7 @@
 title: "06.AI보안"
 date: 2026-12-25T23:36:05+09:00
 draft: false
-tags: []
+tags: ["AI보안"]
 velog: true
 aliases:
   - /ai-security/

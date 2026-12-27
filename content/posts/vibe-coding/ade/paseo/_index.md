@@ -2,7 +2,7 @@
 title: "02.PASEO"
 date: 2026-12-25T23:36:05+09:00
 draft: false
-tags: []
+tags: ["바이브코딩"]
 velog: true
 aliases:
   - /vibe-coding/ade/paseo/

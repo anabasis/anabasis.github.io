@@ -2,7 +2,7 @@
 title: "01.RAG"
 date: 2026-12-25T23:36:05+09:00
 draft: false
-tags: []
+tags: ["AI기본"]
 velog: true
 aliases:
   - /ai-basic/rag/

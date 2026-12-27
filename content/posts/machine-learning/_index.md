@@ -2,7 +2,7 @@
 title: "05.머신러닝"
 date: 2026-12-25T23:36:05+09:00
 draft: false
-tags: []
+tags: ["머신러닝"]
 velog: true
 aliases:
   - /machine-learning/

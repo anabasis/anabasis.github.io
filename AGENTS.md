@@ -56,6 +56,7 @@ pnpm publish:velog
 
 - `layouts/baseof.html` — 사이드바 레이아웃(`.site-layout`) 삽입, `.Language.Direction` 사용
 - `layouts/rss.xml`, `layouts/_partials/templates/opengraph.html` — `site.Language.Locale` 사용
+- `layouts/list.html`, `layouts/archives.html`, `layouts/index.json` — 섹션 `_index.md`를 포스트·태그·아카이브·검색 목록에 포함
 
 `Direction`/`Locale`은 Hugo v0.158+에서 폐기 예정된 `LanguageDirection`/`LanguageCode`를 대체한 것이므로 되돌리지 않음. CI는 Hugo `latest`를 사용하므로 로컬 버전과 다를 수 있음.
 

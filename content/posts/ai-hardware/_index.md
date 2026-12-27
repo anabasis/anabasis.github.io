@@ -2,7 +2,7 @@
 title: "04.AI하드웨어"
 date: 2026-12-25T23:36:05+09:00
 draft: false
-tags: []
+tags: ["AI하드웨어"]
 velog: true
 aliases:
   - /ai-hardware/
