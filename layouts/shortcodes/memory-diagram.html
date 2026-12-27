@@ -1,1 +1,1 @@
-<iframe src="/diagrams/{{ .Get "name" }}.html" title="{{ .Get "title" }}" width="100%" height="{{ .Get "height" }}" loading="lazy" style="border:1px solid var(--border);border-radius:8px"></iframe>
+<iframe src="/diagrams/{{ .Get "name" }}.html?v=720" title="{{ .Get "title" }}" width="100%" height="{{ .Get "height" }}" loading="lazy" style="border:1px solid var(--border);border-radius:8px" onload="const box=this.contentDocument.querySelector('.wrap');const fit=()=>this.style.height=box.getBoundingClientRect().height+2+'px';new ResizeObserver(fit).observe(box);fit()"></iframe>
