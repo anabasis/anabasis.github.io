@@ -240,6 +240,7 @@
 .left-sidebar {
   position: sticky;
   top: 0;
+  z-index: 20;
   flex: 0 0 var(--lm-sidebar-width);
   width: var(--lm-sidebar-width);
   max-height: 100vh;
@@ -499,10 +500,11 @@
   }
 
   .left-sidebar {
-    position: static;
+    position: sticky;
+    top: 0;
     flex: none;
     width: 100% !important;
-    max-height: none;
+    max-height: 100vh;
     min-height: 0;
     border-right: none;
     border-bottom: 1px solid var(--lm-sidebar-border);
