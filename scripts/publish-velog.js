@@ -66,7 +66,7 @@ async function graphql(query, variables = {}, cookie = '', allowEmptyBody = fals
 }
 
 async function getAccessToken() {
-  if (!REFRESH_TOKEN && ACCESS_TOKEN_DIRECT) {
+  if (ACCESS_TOKEN_DIRECT) {
     console.log('VELOG_ACCESS_TOKEN 직접 사용');
     return ACCESS_TOKEN_DIRECT;
   }

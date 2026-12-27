@@ -77,7 +77,7 @@ pnpm publish:velog
 ### Velog 배포 파이프라인
 
 Velog는 공식 API가 없어 `https://v3.velog.io/graphql` 비공식 GraphQL을 사용.
-인증은 `VELOG_REFRESH_TOKEN`이 있으면 새 액세스 토큰을 발급받고, 없을 때만 `VELOG_ACCESS_TOKEN`을 그대로 사용함.
+인증은 `VELOG_ACCESS_TOKEN`이 있으면 그대로 사용하고, 없을 때만 `refresh_token` 쿠키로 액세스 토큰을 발급받음. 만료된 `VELOG_ACCESS_TOKEN`이 설정되어 있으면 갱신으로 넘어가지 않고 실패함.
 
 ```
 content/posts/**/*.md 중 변경분 (changed_posts.txt, velog: true이고 draft가 아닌 것)
