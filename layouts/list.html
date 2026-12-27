@@ -47,7 +47,9 @@
 {{- end }}
 
 {{- if .IsHome }}
-{{- $pages = where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- $pages = where site.Pages "Section" "posts" }}
+{{- $pages = where $pages "Kind" "in" (slice "page" "section") }}
+{{- $pages = where $pages "RelPermalink" "ne" "/posts/" }}
 {{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true"  }}
 {{- end }}
 
