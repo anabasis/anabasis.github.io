@@ -1,7 +1,11 @@
 ---
+title: "02.PASEO"
+date: 2026-12-25T23:36:05+09:00
+draft: false
+tags: []
+velog: false
 aliases:
   - /vibe-coding/ade/paseo/
-title: "02.PASEO"
 description: "PASEO 환경 설정, 워크플로우 및 활용 팁을 정리합니다."
 ---
 

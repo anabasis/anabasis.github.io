@@ -1,7 +1,11 @@
 ---
+title: "03.메모리관리"
+date: 2026-12-25T23:36:05+09:00
+draft: false
+tags: []
+velog: false
 aliases:
   - /ai-basic/memory/
-title: "03.메모리관리"
 description: "AI 메모리 유형, 관리 패턴, 프레임워크·도구를 그림으로 통합 정리합니다."
 ---
 

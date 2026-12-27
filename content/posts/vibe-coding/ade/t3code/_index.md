@@ -1,7 +1,11 @@
 ---
+title: "03.T3CODE"
+date: 2026-12-25T23:36:05+09:00
+draft: false
+tags: []
+velog: false
 aliases:
   - /vibe-coding/ade/t3code/
-title: "03.T3CODE"
 description: "T3CODE 환경 설정, 워크플로우 및 활용 팁을 정리합니다."
 ---
 

@@ -1,7 +1,11 @@
 ---
+title: "04.DESIGN"
+date: 2026-12-25T23:36:05+09:00
+draft: false
+tags: []
+velog: false
 aliases:
   - /vibe-coding/design/
-title: "04.DESIGN"
 description: "디자인 시스템, 토큰, UI/UX 설계 및 에이전트 디자인 워크플로우를 정리합니다."
 ---
 

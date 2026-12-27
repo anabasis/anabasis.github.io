@@ -1,7 +1,11 @@
 ---
+title: "01.CALUDE_CODE"
+date: 2026-12-25T23:36:05+09:00
+draft: false
+tags: []
+velog: false
 aliases:
   - /vibe-coding/tools/claude-code/
-title: "01.CALUDE_CODE"
 description: "Claude Code 활용 팁, 설정, 에이전트·스킬 워크플로우를 정리합니다."
 ---
 

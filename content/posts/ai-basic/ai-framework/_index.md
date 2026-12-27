@@ -1,7 +1,11 @@
 ---
+title: "04.AI프레임워크"
+date: 2026-12-25T23:36:05+09:00
+draft: false
+tags: []
+velog: false
 aliases:
   - /ai-basic/ai-framework/
-title: "04.AI프레임워크"
 description: "주요 AI 애플리케이션 및 에이전트 프레임워크의 특징과 활용법을 정리합니다."
 ---
 

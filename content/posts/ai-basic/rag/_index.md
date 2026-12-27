@@ -1,7 +1,11 @@
 ---
+title: "01.RAG"
+date: 2026-12-25T23:36:05+09:00
+draft: false
+tags: []
+velog: false
 aliases:
   - /ai-basic/rag/
-title: "01.RAG"
 description: "검색 증강 생성(RAG)의 아키텍처, 청킹, 임베딩, 검색 품질 개선을 정리합니다."
 ---
 
