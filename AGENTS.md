@@ -38,7 +38,7 @@ pnpm publish:velog
 | 파일 | 트리거 | 역할 |
 |------|--------|------|
 | `.github/workflows/hugo.yaml` | `main` push (전체) | Hugo 빌드 → GitHub Pages 배포 |
-| `.github/workflows/publish.yaml` | `main` push (`content/posts/**`) | Velog 자동 게시 |
+| `.github/workflows/publish.yaml` | `main` push (`content/posts/**`, 섹션 `_index.md` 제외) | Velog 자동 게시 |
 
 `publish.yaml`은 완료 후 `data/velog-index.json`을 `[skip ci]` 커밋으로 push하여 무한 루프를 방지.
 
@@ -71,6 +71,7 @@ pnpm publish:velog
 4. 최상위 항목이면 `sidebar.html`의 identifier별 아이콘 분기 (없으면 기본 아이콘)
 
 현재 위치 강조와 펼침은 메뉴 URL과 페이지 URL의 접두사 일치로 결정되므로, 하위 페이지는 상위 메뉴 URL 아래에 둠.
+사이드바 섹션은 `content/posts/<섹션>/_index.md`에 두고, 기존 `/posts/` 밖 URL은 front matter의 `aliases`로 유지.
 
 ### Velog 배포 파이프라인
 

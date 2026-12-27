@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "content/posts/**"
+      - "!content/posts/**/_index.md"
   workflow_dispatch:
 
 permissions:
