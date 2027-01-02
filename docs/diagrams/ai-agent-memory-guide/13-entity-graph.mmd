@@ -1,0 +1,9 @@
+flowchart LR
+    U(("사용자<br/>jun")) -- 소유 --> P["프로젝트<br/>security-agent"]
+    P -- 배포됨 --> K["EKS 클러스터<br/>prod-apne2"]
+    P -- 사용함 --> DB[("PostgreSQL")]
+    P -- 포함 --> SV["서비스<br/>alert-api"]
+    SV -- 의존함 --> R[("Redis")]
+    SV -- 담당 --> T(("팀<br/>SOC"))
+    A1["별칭: 보안 에이전트"] -. 같은 개체 .-> P
+    A2["별칭: 그 프로젝트"] -. 문맥상 같은 개체 .-> P

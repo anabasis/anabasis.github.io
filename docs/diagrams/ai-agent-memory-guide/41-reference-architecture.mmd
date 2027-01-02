@@ -1,0 +1,9 @@
+flowchart LR
+    U["사용자"] --> API["에이전트 API"]
+    API <--> RD[("Redis<br/>최근 대화 · 작업 상태 · 잠금")]
+    API <--> PG[("PostgreSQL + pgvector<br/>사실 · 일화 · 버전 · RLS · 감사")]
+    API --> LLM["LLM"]
+    API -- "이벤트: 세션 종료 · 윈도우 초과" --> MQ[["작업 큐"]]
+    MQ --> WK["Background Worker"]
+    WK -- "요약 · 임베딩 · 성찰 · 만료" --> PG
+    WK -- "오래된 원본 이관" --> OBJ[("오브젝트 스토리지")]

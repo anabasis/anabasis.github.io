@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> candidate: 실패·재시도·정정 발생
+    candidate --> candidate: 같은 교훈 재관찰 (count+1)
+    candidate --> verified: 독립 사례 3회 이상 확인
+    candidate --> rejected: 반례 발견 · 사용자 부정
+    verified --> procedural: 절차 메모리로 승격 (검토 후)
+    procedural --> deprecated: 환경·버전 변경으로 낡음
+    rejected --> [*]
+    deprecated --> [*]

@@ -1,0 +1,16 @@
+stateDiagram-v2
+    [*] --> candidate: 저장 정책 통과
+    candidate --> active: 검증·반복 확인
+    candidate --> deleted: 거부·사용자 삭제
+    active --> active: reinforce (출처 보강)
+    active --> superseded: 새 버전이 대체
+    active --> conflicted: 불확실한 충돌
+    conflicted --> active: 사용자 확인
+    conflicted --> superseded: 다른 값이 확정
+    active --> expired: TTL 경과
+    active --> deleted: 사용자 삭제 요청
+    superseded --> archived: 감사용 보존
+    expired --> archived
+    deleted --> tombstone: 내용 제거, 이력만 보존
+    archived --> [*]
+    tombstone --> [*]

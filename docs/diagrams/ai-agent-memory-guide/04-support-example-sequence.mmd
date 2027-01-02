@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    participant U as 사용자
+    participant WM as 작업 메모리
+    participant LTM as 장기(프로필)
+    participant EM as 일화
+    participant SEM as 의미
+    participant AG as 에이전트(LLM)
+
+    U->>WM: "지난번 그 오류 또 났어요"
+    WM->>LTM: 고객 프로필 조회 (tenant·user 필터)
+    LTM-->>WM: 프리미엄 고객, 한국어 선호
+    WM->>EM: 오류 유사 일화 검색 (최근 90일)
+    EM-->>WM: 11월 캐시 초기화로 해결 (episode-812)
+    WM->>SEM: 오류 코드 E-4031 공식 가이드 조회
+    SEM-->>WM: 해결 가이드 v3 (2026-12 갱신)
+    WM->>AG: 통합 컨텍스트 (출처·신뢰도 표시)
+    AG-->>U: 캐시 초기화 안내 + 재발 시 지원 요청 경로
+    AG->>EM: 이번 대응을 새 일화로 기록
+    AG->>LTM: 같은 오류 3회 반복 → 반복 이슈 후보로 승격 요청

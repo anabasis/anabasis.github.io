@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant U as 사용자
+    participant X as 사실 추출기
+    participant S as 의미 메모리
+    participant H as 변경 이력
+
+    U->>X: "이제 model-b로 바꿨어"
+    X->>S: subject=user, predicate=default_model 조회
+    S-->>X: v1 = model-a (2026-11-20, 사용자 명시)
+    X->>X: explicit=true, confidence=0.97 → supersede
+    X->>S: v1.status = superseded, valid_until = 지금
+    X->>S: v2 = model-b 생성 (source=msg-884)
+    X->>H: old=model-a, new=model-b, reason=사용자 명시 변경
+    Note over S: 이후 검색은 active인 v2만 반환

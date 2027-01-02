@@ -1,0 +1,47 @@
+erDiagram
+    MEMORIES ||--o{ MEMORY_HISTORY : "변경 이력"
+    MEMORIES ||--o{ MEMORY_ACCESS_LOG : "조회 기록"
+    MEMORIES }o--o| ENTITIES : "subject"
+    ENTITIES ||--o{ ENTITY_RELATIONSHIPS : "source"
+    ENTITIES ||--o{ ENTITY_RELATIONSHIPS : "target"
+
+    MEMORIES {
+        uuid id PK
+        text tenant_id
+        text memory_type
+        text content
+        vector embedding
+        real confidence
+        text source_type
+        text status
+        int version
+    }
+    MEMORY_HISTORY {
+        uuid id PK
+        uuid memory_id FK
+        text action
+        jsonb old_value
+        jsonb new_value
+        text actor
+        timestamptz created_at
+    }
+    MEMORY_ACCESS_LOG {
+        uuid id PK
+        uuid memory_id FK
+        text query
+        boolean cited
+        timestamptz accessed_at
+    }
+    ENTITIES {
+        uuid id PK
+        text entity_type
+        text canonical_name
+        text_array aliases
+    }
+    ENTITY_RELATIONSHIPS {
+        uuid id PK
+        uuid source_entity_id FK
+        text relation_type
+        uuid target_entity_id FK
+        timestamptz valid_until
+    }

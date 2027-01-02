@@ -1,0 +1,7 @@
+flowchart LR
+    OLD["요약 v3"] --> MERGE["병합<br/>기존 요약 + 새로 밀려난 메시지만"]
+    NEW["밀려난 msg-47~52"] --> MERGE
+    MERGE --> CHK{"검증<br/>오류 문자열·ID 원문 유지?<br/>결정과 제안 구분?"}
+    CHK -->|"통과"| V4["요약 v4 저장"]
+    CHK -->|"실패"| RETRY["재요약"] --> MERGE
+    V4 --> SUP["v3.status = superseded"]

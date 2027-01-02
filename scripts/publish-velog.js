@@ -9,6 +9,7 @@ const REFRESH_TOKEN = process.env.VELOG_REFRESH_TOKEN;
 const ACCESS_TOKEN_DIRECT = process.env.VELOG_ACCESS_TOKEN;
 const VELOG_USERNAME = process.env.VELOG_USERNAME ?? '';
 const GQL = 'https://v3.velog.io/graphql';
+const SITE_URL = 'https://anabasis.github.io';
 const INDEX_PATH = path.resolve('data/velog-index.json');
 const CHANGED_FILES = 'changed_posts.txt';
 
@@ -106,7 +107,8 @@ async function publishPost(filePath, index, accessToken) {
   const existingId = index[slug];
   const cookie = `access_token=${accessToken}`;
 
-  const body = content.trim();
+  // Velog는 사이트 기준 경로(/images/...)를 알 수 없으므로 절대 URL로 변환
+  const body = content.trim().replace(/\]\(\/(?!\/)/g, `](${SITE_URL}/`);
 
   if (existingId) {
     console.log(`수정 중: ${fm.title} (ID: ${existingId})`);

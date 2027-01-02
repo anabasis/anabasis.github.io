@@ -1,0 +1,17 @@
+flowchart TB
+    subgraph ROLE["기억의 역할 — 무엇을"]
+        R1["단기·작업"] ~~~ R2["일화"] ~~~ R3["의미·개체"] ~~~ R4["절차·성찰"] ~~~ R5["미래·공유"]
+    end
+    subgraph MECH["관리 메커니즘 — 어떻게"]
+        M1["윈도우·요약"] ~~~ M2["선택적 저장"] ~~~ M3["검색 증강"] ~~~ M4["계층화·망각"]
+    end
+    subgraph STORE["저장·연동 — 어디에"]
+        S1["파일·Git"] ~~~ S2["SQL·Redis"] ~~~ S3["벡터 DB"] ~~~ S4["그래프 DB"] ~~~ S5["MCP"]
+    end
+    subgraph GOV["운영·보안 — 안전하게"]
+        G1["RLS 격리"] ~~~ G2["출처·버전"] ~~~ G3["감사 로그"] ~~~ G4["사용자 삭제"]
+    end
+    ROLE --> MECH --> STORE
+    GOV -.-> ROLE
+    GOV -.-> MECH
+    GOV -.-> STORE

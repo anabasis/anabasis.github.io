@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant A as 에이전트 A
+    participant DB as shared_task_state
+    participant B as 에이전트 B
+
+    A->>DB: 읽기 → version 12
+    B->>DB: 읽기 → version 12
+    A->>DB: UPDATE ... WHERE version = 12
+    DB-->>A: 1행 갱신 → version 13
+    B->>DB: UPDATE ... WHERE version = 12
+    DB-->>B: 0행 갱신 (충돌)
+    B->>DB: 다시 읽기 → version 13
+    B->>B: A의 변경과 자신의 변경 병합
+    B->>DB: UPDATE ... WHERE version = 13
+    DB-->>B: 1행 갱신 → version 14

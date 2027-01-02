@@ -1,0 +1,25 @@
+flowchart LR
+    subgraph T["메모리 유형"]
+        WMt["단기·작업"]
+        EMt["일화"]
+        SMt["의미·개체"]
+        PMt["절차"]
+        ARt["원본·증거"]
+    end
+    subgraph S["저장소"]
+        RD[("Redis")]
+        PG[("PostgreSQL<br/>+ pgvector")]
+        GR[("그래프 DB")]
+        LOG[("로그·이벤트")]
+        OBJ[("오브젝트 스토리지")]
+        GIT["파일·Git"]
+    end
+    WMt --> RD
+    WMt -. "체크포인트" .-> PG
+    EMt --> PG
+    EMt --> LOG
+    SMt --> PG
+    SMt --> GR
+    PMt --> GIT
+    PMt --> PG
+    ARt --> OBJ

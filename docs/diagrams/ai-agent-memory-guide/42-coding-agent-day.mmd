@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    participant U as 사용자
+    participant AG as 코딩 에이전트
+    participant F as 파일 메모리 (CLAUDE.md)
+    participant W as 작업 메모리
+    participant E as 일화
+    participant S as 의미
+    participant P as 절차
+    participant R as 성찰
+    participant FU as 미래
+
+    U->>AG: "어제 하던 빌드 마저 해 줘 + 내일 배포 확인"
+    AG->>F: 프로젝트 규칙 로드 ("pnpm 사용", "dev 서버 직접 실행 금지")
+    AG->>E: 어제 세션 일화 검색
+    E-->>AG: episode-123: 빌드 중 ERR_PNPM_IGNORED_BUILDS에서 중단
+    AG->>W: task 생성 (goal: 빌드 완료, step 1/3)
+    AG->>S: 이 프로젝트 패키지 매니저?
+    S-->>AG: pnpm (v2, 사용자 명시)
+    AG->>P: 오류 문자열로 스킬 매칭
+    P-->>AG: fix-pnpm-ignored-builds v1 (success_rate 0.83)
+    AG->>U: approve-builds 승인 요청 (requires_user_interaction)
+    U-->>AG: 승인
+    AG->>AG: pnpm approve-builds → CI=true pnpm build
+    AG->>W: step 3/3, 빌드 실패 — 파일 경로 오타
+    AG->>AG: 경로 확인 후 재시도 → 성공 (retry_count=2)
+    AG->>R: 재시도 2회 → 성찰 후보 기록
+    AG->>P: fix-pnpm-ignored-builds 성공 기록 (success_rate 갱신)
+    AG->>E: 오늘 세션을 새 일화로 저장
+    AG->>FU: 내일 09:00 배포 상태 확인 예약 (재인가 필요)
+    AG->>W: task 종료, 임시 상태 정리
+    AG-->>U: 빌드 완료 + 내일 09:00 확인 예약 안내

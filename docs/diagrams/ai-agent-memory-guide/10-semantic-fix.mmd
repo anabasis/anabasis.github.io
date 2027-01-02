@@ -1,0 +1,5 @@
+flowchart LR
+    D[대화] --> FE[사실 추출기]
+    FE --> VF[버전 관리된 사실]
+    VF --> FC[신선도 검사]
+    FC --> LLM[LLM]

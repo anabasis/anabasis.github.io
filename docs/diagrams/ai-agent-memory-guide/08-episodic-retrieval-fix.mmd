@@ -1,0 +1,6 @@
+flowchart LR
+    Q[질문] --> VS[벡터 검색]
+    VS --> RW[최신성 가중치]
+    RW --> RR[관련성 순위 매김]
+    RR --> TK["상위 K개 메모리"]
+    TK --> LLM[LLM]

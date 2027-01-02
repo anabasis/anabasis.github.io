@@ -1,0 +1,15 @@
+flowchart LR
+    Q["작업 요청<br/>ERR_PNPM_IGNORED_BUILDS"] --> M["스킬 매처<br/>오류 문자열 · 환경 · 버전 · 권한 비교"]
+    M --> LIB
+    subgraph LIB["스킬 라이브러리"]
+        S1["fix-pnpm-ignored-builds v1"]
+        S2["invoice_approval()"]
+        S3["report_gen()"]
+    end
+    LIB --> G{"파괴적 단계?"}
+    G -->|"예"| AP["사용자 승인"] --> EX["워크플로 실행"]
+    G -->|"아니요"| EX
+    EX --> V{"validation 통과?"}
+    V -->|"예"| OK["성공 기록<br/>success_rate 갱신"]
+    V -->|"아니요"| RB["롤백 · 실패 기록 → 성찰"]
+    OK -. "검토 후 갱신" .-> LIB

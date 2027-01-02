@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant LLM as 에이전트(LLM)
+    participant MCP as MCP 메모리 서버
+    participant AUTH as 인증 세션
+    participant POL as 저장 정책
+    participant DB as 메모리 DB (RLS)
+    participant AUD as 감사 로그
+
+    LLM->>MCP: remember({content: "pnpm 선호", tenant_id: "other"})
+    MCP->>AUTH: 세션의 tenant·user 확인
+    AUTH-->>MCP: tenant=soc-a, user=user-123
+    Note over MCP: LLM이 보낸 tenant_id는 무시
+    MCP->>POL: 비밀정보 검사 · admission_score · 중복 판단
+    POL-->>MCP: create (score 0.92)
+    MCP->>DB: SET app.current_tenant_id = 'soc-a' 후 INSERT
+    DB-->>MCP: memory-901 (candidate)
+    MCP->>AUD: write memory-901 by user-123 via remember
+    MCP-->>LLM: {id: "memory-901", status: "candidate"}

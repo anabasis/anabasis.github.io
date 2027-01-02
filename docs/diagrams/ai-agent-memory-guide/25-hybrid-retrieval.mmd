@@ -1,0 +1,11 @@
+flowchart LR
+    Q["질문"] --> RW["질의 재작성<br/>개체·시간·프로젝트 추출"]
+    RW --> AUTH["권한 필터<br/>tenant · user (서버가 결정)"]
+    AUTH --> META["메타데이터 필터<br/>memory_type · status=active · 기간"]
+    META --> BM["BM25 키워드"]
+    META --> VEC["벡터 검색"]
+    BM --> RRF["결과 융합 (RRF)"]
+    VEC --> RRF
+    RRF --> RR["재순위화<br/>cross-encoder · MMR"]
+    RR --> DEDUP["중복·모순 제거"]
+    DEDUP --> BUD["토큰 예산 맞춤"] --> CTX["컨텍스트"]

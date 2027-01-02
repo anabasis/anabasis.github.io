@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant U as 사용자
+    participant AG as 에이전트(LLM)
+    participant CORE as Core (RAM 격)
+    participant REC as Recall (디스크 캐시 격)
+    participant ARC as Archival (콜드 스토리지 격)
+    participant BG as 유휴 시간 배치
+
+    U->>AG: "지난 분기 장애 회고 요약해 줘"
+    AG->>CORE: 현재 목표·제약 확인
+    AG->>REC: recall_search("장애 회고")
+    REC-->>AG: 최근 2주 대화 중 관련 3건
+    AG->>ARC: archival_search("2026 Q3 장애")
+    ARC-->>AG: 회고 문서 5건
+    AG->>CORE: core_memory_append("Q3 회고 작업 중")
+    AG-->>U: 요약
+    Note over AG,CORE: 모델이 저장 호출을 빠뜨리면 정보가 사라질 수 있음
+    BG->>REC: 세션 종료 후 기억 정리·통합 (sleep-time consolidation)
+    BG->>ARC: 오래된 Recall 이관

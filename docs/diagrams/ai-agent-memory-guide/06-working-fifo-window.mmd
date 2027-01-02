@@ -1,0 +1,10 @@
+flowchart TB
+    IN["새 턴 n 진입"] --> CW
+    subgraph CW["컨텍스트 윈도우 (FIFO 슬라이딩)"]
+        direction LR
+        T3["Turn n-3"] ~~~ T2["Turn n-2"] ~~~ T1["Turn n-1"] ~~~ T0["Turn n"]
+    end
+    CW --> LLM["LLM"] --> A["답변"]
+    CW -- "가장 오래된 턴 밀어냄" --> T4["Turn n-4"]
+    T4 -. "기본 동작: 경고 없이 사라짐" .-> X["✗ 정보 손실"]
+    T4 -- "FIX: 요약 큐로 전달" --> S["요약·장기 저장"]

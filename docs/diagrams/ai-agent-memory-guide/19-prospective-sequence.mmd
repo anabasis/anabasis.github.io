@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant A as 에이전트
+    participant Q as 영속 작업 큐
+    participant W as 워커
+    participant Z as 권한 서비스
+    participant U as 사용자
+
+    A->>Q: commit-5521 등록 (09:00 트리거)
+    Note over Q: 프로세스가 재시작돼도 큐에 남음
+    Q->>W: 09:00 트리거 발생
+    W->>Z: 지금도 user-123 권한이 유효한가?
+    alt 권한 유효
+        Z-->>W: 허용
+        W->>W: task_review 실행 (idempotency_key로 중복 방지)
+        W->>U: 미완료 3건 알림
+        W->>Q: status = done
+    else 권한 만료·회수
+        Z-->>W: 거부
+        W->>Q: status = blocked, 사용자 확인 요청
+    end
+    opt 실행 실패
+        W->>Q: attempt+1, 지수 백오프 후 재시도
+    end
