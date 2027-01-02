@@ -67,7 +67,8 @@ async function graphql(query, variables = {}, cookie = '', allowEmptyBody = fals
 }
 
 async function getAccessToken() {
-  if (ACCESS_TOKEN_DIRECT) {
+  // access_token은 수명이 짧아 만료되기 쉬우므로, refresh_token이 있으면 항상 새로 발급
+  if (!REFRESH_TOKEN) {
     console.log('VELOG_ACCESS_TOKEN 직접 사용');
     return ACCESS_TOKEN_DIRECT;
   }
