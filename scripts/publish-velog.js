@@ -112,7 +112,9 @@ async function publishPost(filePath, index, accessToken) {
 
   if (existingId) {
     console.log(`수정 중: ${fm.title} (ID: ${existingId})`);
+    // v3 API: id는 input 안에 포함, meta는 필수
     const editInput = {
+      id: existingId,
       title: fm.title,
       body,
       tags,
@@ -121,15 +123,27 @@ async function publishPost(filePath, index, accessToken) {
       is_private: false,
       url_slug: slug,
       thumbnail: null,
+      meta: {},
+      series_id: null,
     };
     const result = await graphql(
-      `mutation EditPost($id: ID!, $input: EditPostInput!) {
-        editPost(id: $id, input: $input) { id url_slug }
+      `mutation EditPost($input: EditPostInput!) {
+        editPost(input: $input) { id url_slug }
       }`,
-      { id: existingId, input: editInput },
+      { input: editInput },
       cookie,
       true,
     );
+
+    // 빈 응답은 성공 여부를 알 수 없으므로 실제 본문을 다시 조회해 검증
+    const check = await graphql(
+      `query ReadPost($input: ReadPostInput!) { post(input: $input) { body } }`,
+      { input: { id: existingId } },
+      cookie,
+    );
+    if (check?.post?.body?.trim() !== body) {
+      throw new Error(`수정 반영 실패: Velog 본문이 전송한 내용과 다름 (${fm.title})`);
+    }
     const urlSlug = result?.editPost?.url_slug ?? slug;
     const url = VELOG_USERNAME ? `https://velog.io/@${VELOG_USERNAME}/${urlSlug}` : urlSlug;
     console.log(`완료 (수정): ${fm.title} → ${url}`);

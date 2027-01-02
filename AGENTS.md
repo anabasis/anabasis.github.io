@@ -42,6 +42,7 @@ pnpm publish:velog
 
 `publish.yaml`은 완료 후 `data/velog-index.json`을 `[skip ci]` 커밋으로 push하여 무한 루프를 방지.
 섹션만 재게시할 때는 수동 실행에서 `sections_only: true`를 선택.
+특정 글만 재게시할 때는 수동 실행의 `posts`에 경로를 공백으로 구분해 입력 (예: `gh workflow run publish.yaml -f posts="content/posts/a.md"`). 둘 다 비우고 수동 실행하면 모든 글이 재게시됨.
 
 ### PaperMod 테마 커스터마이징 구조
 
@@ -87,7 +88,7 @@ content/posts/**/*.md 중 변경분 (changed_posts.txt, velog: true이고 draft�
       → access_token 확보 (VELOG_ACCESS_TOKEN 또는 refreshToken mutation)
       → data/velog-index.json 조회
           없음 → writePost mutation (신규, id 저장)
-          있음 → editPost mutation  (수정)
+          있음 → editPost mutation  (수정, id는 input 안에 포함 — 빈 응답이 오므로 본문 재조회로 반영 검증)
       → data/velog-index.json에 slug → postId(UUID) 저장 (신규 글마다 즉시 저장)
 ```
 

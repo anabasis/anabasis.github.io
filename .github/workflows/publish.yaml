@@ -11,6 +11,10 @@ on:
         description: Publish section pages only
         type: boolean
         default: false
+      posts:
+        description: Post paths to publish, space-separated (e.g. content/posts/a.md)
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -39,10 +43,14 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Detect changed posts
+        env:
+          POSTS: ${{ inputs.posts }}
         run: |
           BEFORE="${{ github.event.before }}"
           SHA="${{ github.sha }}"
-          if [ "${{ inputs.sections_only }}" = "true" ]; then
+          if [ -n "$POSTS" ]; then
+            printf '%s\n' $POSTS | grep '^content/posts/.*\.md$' > changed_posts.txt || true
+          elif [ "${{ inputs.sections_only }}" = "true" ]; then
             find content/posts -name "_index.md" > changed_posts.txt
           elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
             find content/posts -name "*.md" > changed_posts.txt
