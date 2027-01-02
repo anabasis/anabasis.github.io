@@ -85,7 +85,7 @@ Velog는 공식 API가 없어 `https://v3.velog.io/graphql` 비공식 GraphQL을
 content/posts/**/*.md 중 변경분 (changed_posts.txt, velog: true이고 draft가 아닌 것)
   → scripts/publish-velog.js
       → gray-matter로 front matter 파싱
-      → access_token 확보 (VELOG_ACCESS_TOKEN 또는 refreshToken mutation)
+      → access_token 확보 (restoreToken query 또는 VELOG_ACCESS_TOKEN)
       → data/velog-index.json 조회
           없음 → writePost mutation (신규, id 저장)
           있음 → editPost mutation  (수정, id는 input 안에 포함 — 빈 응답이 오므로 본문 재조회로 반영 검증)

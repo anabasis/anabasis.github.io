@@ -74,12 +74,13 @@ async function getAccessToken() {
   }
 
   console.log('refresh_token으로 access_token 갱신 시도...');
+  // v3 API: refreshToken mutation이 없어지고 restoreToken query로 대체됨
   const data = await graphql(
-    `mutation { refreshToken { access_token } }`,
+    `query { restoreToken { accessToken } }`,
     {},
     `refresh_token=${REFRESH_TOKEN}`,
   );
-  return data.refreshToken.access_token;
+  return data.restoreToken.accessToken;
 }
 
 async function publishPost(filePath, index, accessToken) {
